@@ -1,0 +1,20 @@
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.sts4-cache/
+
+# OS files
+.DS_Store
+Thumbs.db

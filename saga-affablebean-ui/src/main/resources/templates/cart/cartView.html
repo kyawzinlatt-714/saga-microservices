@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/masterLayout :: layout(~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+<body>
+	<main role="main">
+		<div class="container mt-5">
+			Your shopping cart contains <strong th:text="${itemCounts}">
+				</strong> items.
+			<div
+				class="d-flex justify-content-evenly align-items-center p-2 my-3">
+				<a th:href="@{/api/ui/products/clear-cart}"
+				 class="p-3 btn btn-link bg-warning rounded px-3">clear cart</a> <a
+					th:href="@{/api/ui/products/home}" class="p-3 btn btn-link bg-warning rounded">continue shopping</a> <a
+					th:href="@{/api/ui/products/checkout}" class="p-3 btn btn-link bg-warning rounded">proceed to checkout</a>
+			</div>
+
+			<div class="text-center p-3">
+				<p>
+					Total : <b th:text="${'$' + #numbers.formatDecimal(totalPrice, 1, 2)}"></b>
+				</p>
+			</div>
+
+
+			<table class="table  table-warning  rounded">
+				<thead>
+					<tr>
+						<th>Product</th>
+						<th>Name</th>
+						<th>Price</th>
+						<th>Quantity</th>
+						<th>SubTotal</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="item : ${cartItems}">
+						<td><img th:src="@{'/images/products/'+${item.name}+'.png'}"
+							alt="Image" /></td>
+						<td th:text="${item.name}"></td>
+						<td th:text="${'$'+ item.price}"></td>
+						<td><a
+						 th:href="@{'/api/ui/products/increase/'+${item.id}}" 
+						 class="btn btn-success p-2">+</a> <span
+							th:text="${item.quantity}"></span> <a 
+							th:href="@{'/api/ui/products/decrease/'+${item.id}}"
+							class="btn btn-danger p-2">-</a></td>
+						<td th:text="${'$'+ #numbers.formatDecimal((item.price * item.quantity), 1, 2)}"></td>
+						<td>
+						<a th:href="@{'/api/ui/products/remove-from-cart/'+${item.id}}" 
+						class="btn btn-outline-danger">Delete</a></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+</body>
+</html>
+
+
+

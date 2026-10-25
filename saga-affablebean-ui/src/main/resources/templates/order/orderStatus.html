@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/masterLayout :: layout(~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<main role="main">
+	<div class="container mt-5">
+		<div class="bg-warning p-5 rounded">
+			<p class="lead" th:text="${msg}"></p>
+			<span>Please keep a note your order number : 
+			<h3 th:text="${orderCode}"></h3></span>
+		</div>
+	</div>
+</main>
+</body>
+</html>
